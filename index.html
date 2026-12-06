@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>UVM English: The Campus Quest</title>
+  <meta name="description" content="RPG universitario offline para estudiar inglés con aula invertida. UVM Campus Coyoacán · proyecto educativo no oficial.">
+  <meta name="theme-color" content="#0c0c0e">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/activities.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <noscript><p style="padding:24px;color:#fff;font-family:sans-serif">Este juego necesita JavaScript activado.</p></noscript>
+  <div id="app">
+    <section id="screen-boot" class="screen active" aria-label="Inicio"></section>
+    <section id="screen-menu" class="screen" aria-label="Menú principal"></section>
+    <section id="screen-creator" class="screen" aria-label="Creador de personajes"></section>
+    <section id="screen-game" class="screen" aria-label="Campus">
+      <canvas id="world-canvas" aria-label="Campus universitario explorable"></canvas>
+      <div id="letterbox" class="letterbox" style="position:absolute;inset:0;pointer-events:none;z-index:30"></div>
+      <div id="dialogue" class="dialogue" role="dialog" aria-live="polite"></div>
+      <button id="focus-mini" class="focus-mini" type="button" style="display:none" onclick="UVM.activities.open('study')"><span class="ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.5 2"/></svg></span><span></span></button>
+    </section>
+    <div id="activity-root"></div>
+    <div id="overlays"></div>
+    <div id="fx-global" style="position:fixed;inset:0;pointer-events:none;z-index:150;overflow:hidden"></div>
+    <div id="fade" class="fade-cover"></div>
+  </div>
+  <div id="toasts" aria-live="polite"></div>
+
+  <!-- Core -->
+  <script src="js/core/util.js"></script>
+  <script src="js/ui/icons.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/audio.js"></script>
+  <script src="js/core/input.js"></script>
+  <script src="js/ui/ui.js"></script>
+  <!-- Educational data (complementary original content) -->
+  <script src="data/vocabulary.js"></script>
+  <script src="data/grammar.js"></script>
+  <script src="data/reading.js"></script>
+  <script src="data/listening.js"></script>
+  <script src="data/dialogues.js"></script>
+  <script src="data/practice.js"></script>
+  <script src="data/characters.js"></script>
+  <!-- Systems -->
+  <script src="js/systems/content.js"></script>
+  <script src="js/systems/progression.js"></script>
+  <script src="js/systems/learning.js"></script>
+  <script src="js/systems/quests.js"></script>
+  <script src="js/systems/achievements.js"></script>
+  <!-- World -->
+  <script src="js/world/avatar.js"></script>
+  <script src="js/world/tiles.js"></script>
+  <script src="js/world/areas.js"></script>
+  <script src="js/world/world.js"></script>
+  <script src="js/world/npc.js"></script>
+  <!-- UI -->
+  <script src="js/ui/dialogue.js"></script>
+  <script src="js/ui/hud.js"></script>
+  <script src="js/ui/panels.js"></script>
+  <!-- Activities -->
+  <script src="js/activities/core.js"></script>
+  <script src="js/activities/vocab.js"></script>
+  <script src="js/activities/grammar.js"></script>
+  <script src="js/activities/comms.js"></script>
+  <script src="js/activities/exam.js"></script>
+  <!-- Scenes & game -->
+  <script src="js/scenes/scenes.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

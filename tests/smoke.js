@@ -1,0 +1,36 @@
+// Smoke test: boot → menu → creator → new game → intro → movement → enter building
+const { chromium } = require('playwright');
+const BASE = process.env.BASE || 'http://localhost:8765/';
+const OUT = process.env.OUT || '/home/claude/shots';
+(async () => {
+  const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--autoplay-policy=no-user-gesture-required'] });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const errors = [];
+  page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') errors.push(m.type() + ': ' + m.text()); });
+  page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
+  await page.goto(BASE);
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: OUT + '/01-boot.png' });
+  await page.keyboard.press('Space');
+  await page.waitForTimeout(1800);
+  await page.screenshot({ path: OUT + '/02-menu.png' });
+  const contDisabled = await page.$eval('#btn-continue', (b) => b.disabled);
+  console.log('continue disabled (no save):', contDisabled);
+  await page.click('#btn-new');
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: OUT + '/03-creator.png' });
+  await page.fill('#char-name', 'Alex');
+  await page.click('.tab:nth-child(3)'); await page.waitForTimeout(200);
+  await page.click('.opt-tile:nth-child(5)'); await page.waitForTimeout(200);
+  await page.screenshot({ path: OUT + '/04-creator-hair.png' });
+  await page.click('#creator-confirm');
+  await page.waitForTimeout(2500);
+  await page.screenshot({ path: OUT + '/05-intro.png' });
+  await page.click('.skip-btn').catch(() => {});
+  await page.waitForTimeout(3500);
+  await page.screenshot({ path: OUT + '/06-campus.png' });
+  const st = await page.evaluate(() => ({ area: UVM.world.areaId, x: UVM.world.player.x, y: UVM.world.player.y, ch: UVM.store.state.world.chapter, npcs: UVM.world.npcs.length }));
+  console.log('state', JSON.stringify(st));
+  console.log('ERRORS', JSON.stringify(errors, null, 1));
+  await browser.close();
+})();
